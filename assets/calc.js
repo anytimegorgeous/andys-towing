@@ -45,12 +45,12 @@
       .then(function(d){
         var m=d&&d.features&&d.features[0]&&d.features[0].properties.distance;
         if(!m)throw new Error('no route');
-        var miles=m/1609.344, mi=Math.max(1,Math.ceil(miles)), price=139+7*mi;
+        var miles=m/1609.344, short=miles<1, mi=Math.max(1,Math.ceil(miles)), price=short?139:139+7*mi;
         var smsBody='Hi Andy\'s Towing — instant quote request.\nFrom: '+fromTxt+'\nTo: '+toTxt+'\n~'+mi+' loaded miles'+(miles>30?' (long run)':' — website quote $'+price)+'. Is the truck available?';
         var smsHref='sms:'+PHONE+'?&body='+encodeURIComponent(smsBody);
         res.hidden=false;
         if(miles<=30){
-          res.innerHTML='<div class="brk">$139 HOOK-UP + '+mi+' LOADED MI × $7</div>'+
+          res.innerHTML='<div class="brk">'+(short?'UNDER 1 MILE — FLAT $139':'$139 HOOK-UP + '+mi+' LOADED MI × $7')+'</div>'+
             '<div class="big">$'+price+'</div>'+
             '<p class="msg">That\'s the price — no storage fees, no after-hours surcharge. We\'ll match any written quote.</p>'+
             '<a class="btn btn-phone" href="'+smsHref+'">Text us this quote →</a>';
